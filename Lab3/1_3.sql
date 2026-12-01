@@ -1,0 +1,24 @@
+-- 1.3. Вклад каждого завершённого пополнения в итог по счёту.
+WITH deposit_totals AS (
+    SELECT
+        t.receiver_account_id AS account_id,
+        t.transaction_id,
+        t.created_at,
+        t.amount,
+        SUM(t.amount) OVER (
+            PARTITION BY t.receiver_account_id
+        ) AS account_deposit_total
+
+    FROM transactions AS t
+    WHERE t.transaction_type = 'deposit'
+      AND t.status = 'completed'
+)
+SELECT
+    account_id,
+    transaction_id,
+    created_at,
+    amount,
+    account_deposit_total,
+    ROUND(100 * amount / account_deposit_total, 2) AS share_percent
+FROM deposit_totals
+ORDER BY account_id, created_at, transaction_id;
