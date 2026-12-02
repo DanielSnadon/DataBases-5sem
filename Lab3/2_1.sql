@@ -25,7 +25,7 @@ LIMIT 5;
 BEGIN;
 -- Update something
 UPDATE transactions
-SET description = 'Lab3 view demo'
+SET description = 'Error!'
 WHERE transaction_id = (
     SELECT MIN(transaction_id)
     FROM transactions
